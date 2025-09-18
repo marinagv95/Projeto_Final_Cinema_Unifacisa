@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import unifacisa.com.ProjetoCinema.enums.TipoSala;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "salas")
 @Getter
@@ -23,6 +26,9 @@ public class Sala {
 
     @Enumerated(EnumType.STRING)
     private TipoSala tipo;
+
+
+
 
 
 }
