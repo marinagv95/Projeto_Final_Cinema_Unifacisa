@@ -1,5 +1,6 @@
 package unifacisa.com.ProjetoCinema.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,7 +31,14 @@ public class Bilhete {
 
     @ManyToOne
     @JoinColumn(name = "filme_id")
+    @JsonIgnore
     private Filme filmes;
+
+    @OneToOne(mappedBy = "bilhete", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private Assento assento;
+
+
 
 
 

@@ -1,5 +1,6 @@
 package unifacisa.com.ProjetoCinema.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -35,6 +36,7 @@ public class Sala {
             inverseJoinColumns = @JoinColumn(name = "filme_id")
     )
     private List<Filme> filmes = new ArrayList<>();
+
 
 
 }
