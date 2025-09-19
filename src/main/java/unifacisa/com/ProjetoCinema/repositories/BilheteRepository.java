@@ -2,8 +2,9 @@ package unifacisa.com.ProjetoCinema.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import unifacisa.com.ProjetoCinema.entities.Usuario;
+import unifacisa.com.ProjetoCinema.entities.Bilhete;
+
 
 @Repository
-public interface BilheteRepository extends JpaRepository<Usuario, Long> {
+public interface BilheteRepository extends JpaRepository<Bilhete, Long> {
 }

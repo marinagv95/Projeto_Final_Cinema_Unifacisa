@@ -1,30 +1,31 @@
 package unifacisa.com.ProjetoCinema.controllers;
 
 import org.springframework.web.bind.annotation.*;
-import unifacisa.com.ProjetoCinema.entities.Usuario;
-import unifacisa.com.ProjetoCinema.services.UsuarioService;
+import unifacisa.com.ProjetoCinema.entities.Bilhete;
+import unifacisa.com.ProjetoCinema.services.BilheteService;
+
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/usuarios")
+@RequestMapping("/bilhetes")
 public class BilheteController {
 
-    private final UsuarioService service;
+    private final BilheteService service;
 
 
-    public BilheteController(UsuarioService service) {
+    public BilheteController(BilheteService service) {
         this.service = service;
     }
 
     @GetMapping
-    public List<Usuario> listar() {
+    public List<Bilhete> listar() {
         return service.listarTodos();
     }
 
     @PostMapping
-    public Usuario criar(@RequestBody Usuario usuario) {
-        return service.salvar(usuario);
+    public Bilhete criar(@RequestBody Bilhete bilhete) {
+        return service.salvar(bilhete);
     }
 
     @DeleteMapping("/{id}")

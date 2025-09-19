@@ -30,4 +30,8 @@ public class Filme {
     @JsonIgnore
     private List<Sala> salas = new ArrayList<>();
 
+    @OneToMany(mappedBy = "filmes", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Bilhete> bilhetes = new ArrayList<>();
+
 }

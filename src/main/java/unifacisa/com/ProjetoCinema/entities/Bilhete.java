@@ -5,9 +5,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import unifacisa.com.ProjetoCinema.enums.TipoBilhete;
 
 @Entity
-@Table(name = "usuarios")
+@Table(name = "bilhetes")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,11 +18,19 @@ public class Bilhete {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nome;
-    private int idade;
+   
+    private double preco;
 
-    @Column(unique = true)
-    private String email;
+    @Enumerated(EnumType.STRING)
+    private TipoBilhete tipo;
+
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuarios;
+
+    @ManyToOne
+    @JoinColumn(name = "filme_id")
+    private Filme filmes;
 
 
 

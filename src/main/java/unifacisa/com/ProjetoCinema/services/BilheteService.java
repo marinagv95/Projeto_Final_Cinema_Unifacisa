@@ -1,27 +1,28 @@
 package unifacisa.com.ProjetoCinema.services;
 
 import org.springframework.stereotype.Service;
-import unifacisa.com.ProjetoCinema.entities.Usuario;
-import unifacisa.com.ProjetoCinema.repositories.UsuarioRepository;
+import unifacisa.com.ProjetoCinema.entities.Bilhete;
+import unifacisa.com.ProjetoCinema.repositories.BilheteRepository;
+
 
 import java.util.List;
 
 @Service
 public class BilheteService {
 
-    private final UsuarioRepository repository;
+    private final BilheteRepository repository;
 
 
-    public BilheteService(UsuarioRepository repository) {
+    public BilheteService(BilheteRepository repository) {
         this.repository = repository;
     }
 
-    public List<Usuario> listarTodos(){
+    public List<Bilhete> listarTodos(){
         return repository.findAll();
     }
 
-    public Usuario salvar(Usuario usuario){
-        return repository.save(usuario);
+    public Bilhete salvar(Bilhete bilhete){
+        return repository.save(bilhete);
     }
 
     public void deletar(Long id){
