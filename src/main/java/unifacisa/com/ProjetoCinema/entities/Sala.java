@@ -28,7 +28,13 @@ public class Sala {
     private TipoSala tipo;
 
 
-
+    @ManyToMany()
+    @JoinTable(
+            name = "sala_filme",
+            joinColumns = @JoinColumn(name = "sala_id"),
+            inverseJoinColumns = @JoinColumn(name = "filme_id")
+    )
+    private List<Filme> filmes = new ArrayList<>();
 
 
 }
